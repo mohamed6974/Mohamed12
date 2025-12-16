@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Love 2026</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(180deg,#8b0000,#ff4d4d);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.snow, .heart{
+    position:fixed;
+    top:-10px;
+    animation: fall linear infinite;
+    z-index:1;
+}
+
+.snow{ color:white; }
+.heart{ color:#ffcccc; }
+
+@keyframes fall{
+    to{ transform: translateY(110vh); }
+}
+
+.card{
+    width:360px;
+    background:#fff;
+    color:#8b0000;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    display:none;
+    position:relative;
+    z-index:2;
+    animation: fade .6s ease;
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:scale(.9); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+.card.active{ display:block; }
+
+h1,h2{ margin:10px 0; }
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:25px;
+    border:1px solid #ddd;
+    text-align:center;
+    font-size:16px;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    border-radius:30px;
+    background:#b30000;
+    color:#fff;
+    font-size:16px;
+}
+
+.emoji{ font-size:28px; margin:15px 0; }
+
+p{ line-height:1.9; font-size:15px; }
+
+video{
+    width:100%;
+    border-radius:15px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="card active" id="page1">
+    <h2>2026</h2>
+    <div class="emoji">🎄</div>
+    <h1>Christmas</h1>
+    <p>دخلي الباسورد يهانم 😌</p>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="checkPass()">🔒 Unlock</button>
+</div>
+
+<!-- صفحة الرسالة -->
+<div class="card" id="page2">
+    <div class="emoji">💌</div>
+    <h2>احم احم 😂♥️</h2>
+    <p>
+        احلي حد هيدخل معايا السنه الجديده 😍 <br>
+        ربنا يخليكي ليا وميحرمنيش منك 🫶🏻 <br>
+        ويارب تكون سنه حلوه علينا ♥️ <br>
+        ونفضل دايمًا مع بعض 🫂 <br><br>
+        بعشقك ✨
+    </p>
+    <button onclick="goToMemories()">✨ Start Journey</button>
+</div>
+
+<!-- صفحة الذكريات -->
+<div class="card" id="page3">
+    <div class="emoji">📸🎶</div>
+    <h2>Our Beautiful Memories</h2>
+
+    <video autoplay loop muted playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <p>
+        Every year, you are the love of my soul 💕
+    </p>
+
+    <button onclick="restart()">🎁 Restart Journey</button>
+</div>
+
+<script>
+function checkPass(){
+    if(document.getElementById("pass").value === "1234"){
+        page1.classList.remove("active");
+        page2.classList.add("active");
+    }else{
+        alert("الباسورد غلط ❌");
+    }
+}
+function goToMemories(){
+    page2.classList.remove("active");
+    page3.classList.add("active");
+}
+function restart(){
+    page3.classList.remove("active");
+    page1.classList.add("active");
+}
+
+/* ثلج وقلوب */
+setInterval(()=>{
+    let el=document.createElement("div");
+    el.className=Math.random()>0.5?"snow":"heart";
+    el.innerHTML=el.className==="snow"?"❄️":"❤️";
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=12+Math.random()*18+"px";
+    el.style.animationDuration=3+Math.random()*5+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
